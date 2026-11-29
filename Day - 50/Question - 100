@@ -1,0 +1,37 @@
+/*
+Q100: Print all substrings of a string. Substrings are printed in order of starting position, then by length.
+
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    char text[1000];
+    int length = 0;
+    int first = 1;
+
+    if (fgets(text, sizeof(text), stdin) == NULL) {
+        return 0;
+    }
+
+    while (text[length] != '\0' && text[length] != '\n') {
+        length++;
+    }
+
+    for (int start = 0; start < length; start++) {
+        for (int end = start; end < length; end++) {
+            if (!first) {
+                printf(",");
+            }
+
+            for (int i = start; i <= end; i++) {
+                printf("%c", text[i]);
+            }
+
+            first = 0;
+        }
+    }
+
+    printf("\n");
+    return 0;
+}
