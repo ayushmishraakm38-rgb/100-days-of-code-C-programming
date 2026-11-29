@@ -1,0 +1,54 @@
+/*
+Q98: Print the initials of a name, followed by the surname in full.
+
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    char name[1000];
+    int wordStarts[100];
+    int wordCount = 0;
+    int inWord = 0;
+
+    if (fgets(name, sizeof(name), stdin) == NULL) {
+        return 0;
+    }
+
+    for (int i = 0; name[i] != '\0' && name[i] != '\n'; i++) {
+        if (name[i] != ' ' && name[i] != '\t') {
+            if (!inWord) {
+                if (wordCount < 100) {
+                    wordStarts[wordCount++] = i;
+                }
+                inWord = 1;
+            }
+        } else {
+            inWord = 0;
+        }
+    }
+
+    if (wordCount == 0) {
+        return 0;
+    }
+
+    /* Print initials for all name parts except the surname. */
+    for (int i = 0; i < wordCount - 1; i++) {
+        printf("%c.", name[wordStarts[i]]);
+    }
+
+    /* Print the final name part as the full surname. */
+    if (wordCount > 1) {
+        printf(" ");
+    }
+
+    for (int i = wordStarts[wordCount - 1];
+         name[i] != '\0' && name[i] != '\n' &&
+         name[i] != ' ' && name[i] != '\t';
+         i++) {
+        printf("%c", name[i]);
+    }
+
+    printf("\n");
+    return 0;
+}
