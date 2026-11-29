@@ -1,0 +1,40 @@
+/*
+Q96: Reverse each word in a sentence without changing the word order.
+
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    char sentence[1000];
+    int start = 0, end = 0;
+
+    if (fgets(sentence, sizeof(sentence), stdin) == NULL) {
+        return 0;
+    }
+
+    while (sentence[end] != '\0' && sentence[end] != '\n') {
+        end++;
+    }
+
+    while (start < end) {
+        int wordEnd = start;
+
+        while (wordEnd < end && sentence[wordEnd] != ' ') {
+            wordEnd++;
+        }
+
+        for (int i = wordEnd - 1; i >= start; i--) {
+            printf("%c", sentence[i]);
+        }
+
+        if (wordEnd < end) {
+            printf(" ");
+        }
+
+        start = wordEnd + 1;
+    }
+
+    printf("\n");
+    return 0;
+}
