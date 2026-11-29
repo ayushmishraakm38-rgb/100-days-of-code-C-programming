@@ -1,15 +1,7 @@
 /*
-Q83: Count vowels and consonants in a string.
-
-Only alphabetic characters are counted. Spaces, digits, and punctuation
+Q83: Count vowels and consonants in a string. Only alphabetic characters are counted. Spaces, digits, and punctuation
 are ignored.
 
-Sample Test Case:
-
-Input:
-hello
-Output:
-Vowels=2, Consonants=3
 */
 
 #include <stdio.h>
