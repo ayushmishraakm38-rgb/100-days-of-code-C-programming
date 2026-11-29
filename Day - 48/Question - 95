@@ -1,0 +1,53 @@
+/*
+Q95: Check if one string is a rotation of another.
+
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    char first[1000], second[1000];
+    int length1 = 0, length2 = 0;
+    int isRotation = 0;
+
+    if (fgets(first, sizeof(first), stdin) == NULL ||
+        fgets(second, sizeof(second), stdin) == NULL) {
+        return 0;
+    }
+
+    while (first[length1] != '\0' && first[length1] != '\n') {
+        length1++;
+    }
+    while (second[length2] != '\0' && second[length2] != '\n') {
+        length2++;
+    }
+
+    if (length1 == length2) {
+        if (length1 == 0) {
+            isRotation = 1;
+        } else {
+            for (int offset = 0; offset < length1 && !isRotation; offset++) {
+                int matches = 1;
+
+                for (int i = 0; i < length1; i++) {
+                    if (first[(offset + i) % length1] != second[i]) {
+                        matches = 0;
+                        break;
+                    }
+                }
+
+                if (matches) {
+                    isRotation = 1;
+                }
+            }
+        }
+    }
+
+    if (isRotation) {
+        printf("Rotation\n");
+    } else {
+        printf("Not rotation\n");
+    }
+
+    return 0;
+}
