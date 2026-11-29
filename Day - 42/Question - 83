@@ -1,0 +1,46 @@
+/*
+Q83: Count vowels and consonants in a string.
+
+Only alphabetic characters are counted. Spaces, digits, and punctuation
+are ignored.
+
+Sample Test Case:
+
+Input:
+hello
+Output:
+Vowels=2, Consonants=3
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    char text[1000];
+    int vowels = 0;
+    int consonants = 0;
+
+    if (fgets(text, sizeof(text), stdin) == NULL) {
+        return 0;
+    }
+
+    for (int i = 0; text[i] != '\0' && text[i] != '\n'; i++) {
+        char ch = text[i];
+
+        if (ch >= 'A' && ch <= 'Z') {
+            ch = ch + ('a' - 'A');
+        }
+
+        if (ch >= 'a' && ch <= 'z') {
+            if (ch == 'a' || ch == 'e' || ch == 'i' ||
+                ch == 'o' || ch == 'u') {
+                vowels++;
+            } else {
+                consonants++;
+            }
+        }
+    }
+
+    printf("Vowels=%d, Consonants=%d\n", vowels, consonants);
+
+    return 0;
+}
