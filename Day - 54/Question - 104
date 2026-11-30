@@ -1,0 +1,42 @@
+/*
+Q104: Given a positive integer n, find the pivot integer x such that the
+sum from 1 to x equals the sum from x to n, including x in both sums.
+Print -1 if no pivot integer exists.
+
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    long long n;
+    long long left = 1, right, pivot = -1;
+
+    scanf("%lld", &n);
+
+    if (n <= 0) {
+        printf("-1\n");
+        return 0;
+    }
+
+    right = n;
+
+    /* As x increases, the left sum increases and the right sum decreases. */
+    while (left <= right) {
+        long long x = left + (right - left) / 2;
+        long long leftSum = x * (x + 1) / 2;
+        long long rightSum = n * (n + 1) / 2 - (x - 1) * x / 2;
+
+        if (leftSum == rightSum) {
+            pivot = x;
+            break;
+        } else if (leftSum < rightSum) {
+            left = x + 1;
+        } else {
+            right = x - 1;
+        }
+    }
+
+    printf("%lld\n", pivot);
+
+    return 0;
+}
