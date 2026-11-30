@@ -1,0 +1,48 @@
+/*
+Q108: Given an integer array nums, create an answer array where answer[i]
+is the product of all elements in nums except nums[i]. Prefix and suffix
+products are guaranteed to fit in a 32-bit integer.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    int nums[1000];
+    int answer[1000];
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > 1000) {
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &nums[i]);
+    }
+
+    int prefixProduct = 1;
+
+    for (int i = 0; i < n; i++) {
+        answer[i] = prefixProduct;
+        prefixProduct *= nums[i];
+    }
+
+    int suffixProduct = 1;
+
+    for (int i = n - 1; i >= 0; i--) {
+        answer[i] *= suffixProduct;
+        suffixProduct *= nums[i];
+    }
+
+    printf("[");
+    for (int i = 0; i < n; i++) {
+        if (i > 0) {
+            printf(",");
+        }
+        printf("%d", answer[i]);
+    }
+    printf("]\n");
+
+    return 0;
+}
