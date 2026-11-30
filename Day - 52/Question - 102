@@ -1,0 +1,45 @@
+/*
+Q102: Given a sorted array arr[] and an integer x, find the 0-based index
+of the first smallest element greater than or equal to x (the ceil of x).
+Print -1 if no such element exists.
+
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    int arr[1000];
+    int x;
+    int left = 0, right, answer = -1;
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > 1000) {
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    scanf("%d", &x);
+
+    right = n - 1;
+
+    /* Binary search for the first element greater than or equal to x. */
+    while (left <= right) {
+        int middle = left + (right - left) / 2;
+
+        if (arr[middle] >= x) {
+            answer = middle;
+            right = middle - 1;
+        } else {
+            left = middle + 1;
+        }
+    }
+
+    printf("%d\n", answer);
+
+    return 0;
+}
