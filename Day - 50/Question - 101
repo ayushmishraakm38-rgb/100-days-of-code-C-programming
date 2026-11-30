@@ -1,0 +1,66 @@
+/*
+Q101: Write a program to take a sorted array (nums[]) and an integer
+(target) as input. The array may contain repeated elements. Print the
+indices of the first and last occurrences of the target. If it is not
+present, print -1,-1.
+
+The indices are 0-based.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    int nums[1000];
+    int target;
+    int first = -1, last = -1;
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > 1000) {
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &nums[i]);
+    }
+
+    scanf("%d", &target);
+
+    /* Find the first occurrence. */
+    int left = 0, right = n - 1;
+
+    while (left <= right) {
+        int middle = left + (right - left) / 2;
+
+        if (nums[middle] >= target) {
+            right = middle - 1;
+        } else {
+            left = middle + 1;
+        }
+    }
+
+    if (left < n && nums[left] == target) {
+        first = left;
+
+        /* Find the last occurrence. */
+        left = 0;
+        right = n - 1;
+
+        while (left <= right) {
+            int middle = left + (right - left) / 2;
+
+            if (nums[middle] <= target) {
+                left = middle + 1;
+            } else {
+                right = middle - 1;
+            }
+        }
+
+        last = right;
+    }
+
+    printf("%d,%d\n", first, last);
+
+    return 0;
+}
