@@ -1,0 +1,44 @@
+/*
+Q107: Find the previous greater element for each element in an array. The
+previous greater element is the nearest element to its left that is larger.
+Print -1 if no such element exists.
+
+Use a brute-force nested loop; do not use a stack.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    int arr[1000];
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > 1000) {
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    for (int i = 0; i < n; i++) {
+        int previousGreater = -1;
+
+        /* Search from the nearest element on the left. */
+        for (int j = i - 1; j >= 0; j--) {
+            if (arr[j] > arr[i]) {
+                previousGreater = arr[j];
+                break;
+            }
+        }
+
+        if (i > 0) {
+            printf(", ");
+        }
+        printf("%d", previousGreater);
+    }
+
+    printf("\n");
+    return 0;
+}
