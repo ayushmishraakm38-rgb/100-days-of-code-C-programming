@@ -1,0 +1,62 @@
+/*
+Q117: Given two sorted arrays of sizes m and n, merge them into one sorted
+array and print the result.
+
+Input format: Enter m, the first array's elements, n, then the second
+array's elements.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    int m, n;
+    int first[1000], second[1000], merged[2000];
+
+    scanf("%d", &m);
+
+    if (m < 1 || m > 1000) {
+        return 0;
+    }
+
+    for (int i = 0; i < m; i++) {
+        scanf("%d", &first[i]);
+    }
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > 1000) {
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &second[i]);
+    }
+
+    int i = 0, j = 0, k = 0;
+
+    while (i < m && j < n) {
+        if (first[i] <= second[j]) {
+            merged[k++] = first[i++];
+        } else {
+            merged[k++] = second[j++];
+        }
+    }
+
+    while (i < m) {
+        merged[k++] = first[i++];
+    }
+
+    while (j < n) {
+        merged[k++] = second[j++];
+    }
+
+    for (int index = 0; index < k; index++) {
+        if (index > 0) {
+            printf(" ");
+        }
+        printf("%d", merged[index]);
+    }
+
+    printf("\n");
+    return 0;
+}
