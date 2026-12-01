@@ -1,0 +1,44 @@
+/*
+Q119: Given an integer array in which exactly one value is repeated, find
+and print the repeated value in one pass through the array.
+
+This solution uses a hash table to remember values already seen.
+*/
+
+#include <stdio.h>
+
+#define MAX_N 100000
+#define TABLE_SIZE 200003
+
+int main(void) {
+    int n;
+    int keys[TABLE_SIZE];
+    char used[TABLE_SIZE] = {0};
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > MAX_N) {
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        int value;
+        scanf("%d", &value);
+
+        int index = (int)(((unsigned int)value) % TABLE_SIZE);
+
+        while (used[index] && keys[index] != value) {
+            index = (index + 1) % TABLE_SIZE;
+        }
+
+        if (used[index]) {
+            printf("%d\n", value);
+            return 0;
+        }
+
+        keys[index] = value;
+        used[index] = 1;
+    }
+
+    return 0;
+}
