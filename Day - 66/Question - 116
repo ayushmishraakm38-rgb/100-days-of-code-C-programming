@@ -1,0 +1,41 @@
+/*
+Q116: Given an array of positive integers nums and an integer target, find
+two distinct indices whose values add up to target. Print the indices
+separated by a space, or print "-1 -1" if no pair is found.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    int nums[1000];
+    int target;
+    int firstIndex = -1;
+    int secondIndex = -1;
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > 1000) {
+        printf("-1 -1\n");
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &nums[i]);
+    }
+
+    scanf("%d", &target);
+
+    for (int i = 0; i < n - 1 && firstIndex == -1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if ((long long)nums[i] + nums[j] == target) {
+                firstIndex = i;
+                secondIndex = j;
+                break;
+            }
+        }
+    }
+
+    printf("%d %d\n", firstIndex, secondIndex);
+    return 0;
+}
