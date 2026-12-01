@@ -1,0 +1,46 @@
+/*
+Q113: Given an integer array arr and an integer k, find and print the
+kth smallest element. The smallest element is considered the 1st smallest.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    int n, k;
+    int arr[1000];
+
+    scanf("%d", &n);
+
+    if (n < 1 || n > 1000) {
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    scanf("%d", &k);
+
+    if (k < 1 || k > n) {
+        return 0;
+    }
+
+    /* Sort the array in ascending order using selection sort. */
+    for (int i = 0; i < k; i++) {
+        int smallestIndex = i;
+
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[smallestIndex]) {
+                smallestIndex = j;
+            }
+        }
+
+        int temp = arr[i];
+        arr[i] = arr[smallestIndex];
+        arr[smallestIndex] = temp;
+    }
+
+    printf("%d\n", arr[k - 1]);
+
+    return 0;
+}
