@@ -1,0 +1,33 @@
+/*
+Q126: Ask the user for a filename and try to open it in read mode. If it
+opens successfully, display its contents. Otherwise, print an error message.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    char filename[100];
+    char line[256];
+    FILE *file;
+
+    printf("Enter filename: ");
+    if (scanf("%99s", filename) != 1) {
+        return 1;
+    }
+
+    file = fopen(filename, "r");
+
+    if (file == NULL) {
+        printf("Error: File does not exist!\n");
+        return 1;
+    }
+
+    printf("File opened successfully.\n");
+
+    while (fgets(line, sizeof(line), file) != NULL) {
+        printf("%s", line);
+    }
+
+    fclose(file);
+    return 0;
+}
