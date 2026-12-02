@@ -1,0 +1,35 @@
+/*
+Q129: Read integers from numbers.txt, calculate their sum and average,
+and print both results.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    FILE *file = fopen("numbers.txt", "r");
+    int number;
+    long long sum = 0;
+    int count = 0;
+
+    if (file == NULL) {
+        printf("Could not open numbers.txt\n");
+        return 1;
+    }
+
+    while (fscanf(file, "%d", &number) == 1) {
+        sum += number;
+        count++;
+    }
+
+    fclose(file);
+
+    if (count == 0) {
+        printf("The file contains no integers.\n");
+        return 0;
+    }
+
+    printf("Sum = %lld\n", sum);
+    printf("Average = %.2f\n", (double)sum / count);
+
+    return 0;
+}
