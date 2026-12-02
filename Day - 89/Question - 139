@@ -1,0 +1,19 @@
+/*
+Q139: Show that enums store integer values by printing the values assigned
+to SUCCESS, FAILURE, and TIMEOUT.
+*/
+
+#include <stdio.h>
+
+enum Status {
+    SUCCESS,
+    FAILURE,
+    TIMEOUT
+};
+
+int main(void) {
+    printf("SUCCESS=%d, FAILURE=%d, TIMEOUT=%d\n",
+           SUCCESS, FAILURE, TIMEOUT);
+
+    return 0;
+}
