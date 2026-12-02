@@ -1,0 +1,38 @@
+/*
+Q125: Open data.txt in append mode and add a line of text entered by the user,
+without overwriting the file's existing contents.
+*/
+
+#include <stdio.h>
+
+int main(void) {
+    char text[1000];
+    FILE *file = fopen("data.txt", "a");
+
+    if (file == NULL) {
+        printf("Could not open data.txt\n");
+        return 1;
+    }
+
+    if (fgets(text, sizeof(text), stdin) == NULL) {
+        fclose(file);
+        return 1;
+    }
+
+    fputs(text, file);
+
+    /* Add a newline if the entered text did not already end with one. */
+    int i = 0;
+    while (text[i] != '\0') {
+        i++;
+    }
+
+    if (i == 0 || text[i - 1] != '\n') {
+        fputc('\n', file);
+    }
+
+    fclose(file);
+
+    printf("File updated successfully with appended text.\n");
+    return 0;
+}
