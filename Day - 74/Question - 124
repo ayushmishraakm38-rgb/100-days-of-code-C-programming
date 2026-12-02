@@ -1,0 +1,53 @@
+/*
+Q124: Read the names of a source file and a destination file. Copy the
+source file's contents to the destination using fgetc() and fputc().
+*/
+
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char sourceName[100];
+    char destinationName[100];
+    FILE *sourceFile;
+    FILE *destinationFile;
+    int ch;
+
+    if (scanf("%99s %99s", sourceName, destinationName) != 2) {
+        return 1;
+    }
+
+    if (strcmp(sourceName, destinationName) == 0) {
+        printf("Source and destination filenames must be different\n");
+        return 1;
+    }
+
+    sourceFile = fopen(sourceName, "r");
+    if (sourceFile == NULL) {
+        printf("Could not open source file\n");
+        return 1;
+    }
+
+    destinationFile = fopen(destinationName, "w");
+    if (destinationFile == NULL) {
+        fclose(sourceFile);
+        printf("Could not open destination file\n");
+        return 1;
+    }
+
+    while ((ch = fgetc(sourceFile)) != EOF) {
+        if (fputc(ch, destinationFile) == EOF) {
+            fclose(sourceFile);
+            fclose(destinationFile);
+            printf("Error while copying file\n");
+            return 1;
+        }
+    }
+
+    fclose(sourceFile);
+    fclose(destinationFile);
+
+    printf("File copied successfully to %s\n", destinationName);
+
+    return 0;
+}
