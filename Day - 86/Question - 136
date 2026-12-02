@@ -1,0 +1,48 @@
+/*
+Q136: Use an enum to represent the menu choices ADD, SUBTRACT, and MULTIPLY.
+Read a choice and two numbers, then perform the selected operation.
+*/
+
+#include <stdio.h>
+#include <string.h>
+
+enum Operation {
+    ADD,
+    SUBTRACT,
+    MULTIPLY
+};
+
+int main(void) {
+    char choice[20];
+    int first, second;
+    enum Operation operation;
+
+    if (scanf("%19s %d %d", choice, &first, &second) != 3) {
+        return 1;
+    }
+
+    if (strcmp(choice, "ADD") == 0) {
+        operation = ADD;
+    } else if (strcmp(choice, "SUBTRACT") == 0) {
+        operation = SUBTRACT;
+    } else if (strcmp(choice, "MULTIPLY") == 0) {
+        operation = MULTIPLY;
+    } else {
+        printf("Invalid choice\n");
+        return 1;
+    }
+
+    switch (operation) {
+        case ADD:
+            printf("%d\n", first + second);
+            break;
+        case SUBTRACT:
+            printf("%d\n", first - second);
+            break;
+        case MULTIPLY:
+            printf("%d\n", first * second);
+            break;
+    }
+
+    return 0;
+}
